@@ -1,0 +1,30 @@
+{
+	"name": "sensorsim-backend",
+	"version": "1.0.0",
+	"description": "SensorSim backend service providing synthetic accelerometer streams",
+	"main": "src/server.js",
+	"type": "commonjs",
+	"scripts": {
+		"server": "nodemon src/server.js",
+		"start": "node src/server.js"
+	},
+	"keywords": [
+		"accelerometer",
+		"streaming",
+		"socket.io",
+		"mongodb"
+	],
+	"author": "",
+	"license": "MIT",
+	"dependencies": {
+		"cors": "^2.8.5",
+		"dotenv": "^16.4.5",
+		"express": "^4.19.2",
+		"http-status-codes": "^2.3.0",
+		"mongoose": "^7.8.1",
+		"socket.io": "^4.7.5"
+	},
+	"devDependencies": {
+		"nodemon": "^3.1.7"
+	}
+}

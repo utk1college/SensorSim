@@ -35,7 +35,7 @@ export default function App() {
 				/>
 			</section>
 
-			<LiveChart data={readings} showHrv={status.includeHrv} />
+			<LiveChart data={readings} showHrv={status.includeHrv} mode={status.mode} />
 		</div>
 	);
 }

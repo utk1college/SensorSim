@@ -3,7 +3,8 @@ import { io } from 'socket.io-client';
 
 const DEFAULT_SETTINGS = {
   intervalMs: Number(import.meta.env.VITE_STREAM_INTERVAL || 50),
-  includeHrv: true
+  includeHrv: true,
+  mode: 'Resting' // Default activity mode
 };
 
 const MAX_POINTS = 600;

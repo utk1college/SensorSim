@@ -2,17 +2,29 @@ import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
 
+const ACTIVITY_MODES = ['Resting', 'Walking', 'Running', 'Sleeping', 'Stressed'];
+
 export default function SettingsPanel({ status, connectionState, onStart, onStop }) {
   const [intervalMs, setIntervalMs] = useState(status.intervalMs || 50);
   const [includeHrv, setIncludeHrv] = useState(status.includeHrv ?? true);
+  const [mode, setMode] = useState(status.mode || 'Resting');
 
   useEffect(() => {
     setIntervalMs(status.intervalMs || 50);
     setIncludeHrv(status.includeHrv ?? true);
-  }, [status.intervalMs, status.includeHrv]);
+    setMode(status.mode || 'Resting');
+  }, [status.intervalMs, status.includeHrv, status.mode]);
 
   const handleStart = () => {
-    onStart({ intervalMs, includeHrv });
+    onStart({ intervalMs, includeHrv, mode });
+  };
+
+  const handleModeChange = (newMode) => {
+    setMode(newMode);
+    // If stream is running, restart with new mode
+    if (status.running) {
+      onStart({ intervalMs, includeHrv, mode: newMode });
+    }
   };
 
   return (
@@ -27,6 +39,21 @@ export default function SettingsPanel({ status, connectionState, onStart, onStop
         </span>
       </div>
       <div className="settings-grid">
+        <div>
+          <h4 style={{ margin: '0 0 0.5rem' }}>Activity Mode</h4>
+          <div className="mode-selector">
+            {ACTIVITY_MODES.map((activityMode) => (
+              <button
+                key={activityMode}
+                className={clsx('mode-btn', { active: mode === activityMode })}
+                onClick={() => handleModeChange(activityMode)}
+                disabled={connectionState !== 'connected'}
+              >
+                {activityMode}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="slider-row">
           <div>
             <h4 style={{ margin: '0 0 0.4rem' }}>Interval (ms)</h4>
@@ -70,7 +97,8 @@ SettingsPanel.propTypes = {
   status: PropTypes.shape({
     running: PropTypes.bool,
     intervalMs: PropTypes.number,
-    includeHrv: PropTypes.bool
+    includeHrv: PropTypes.bool,
+    mode: PropTypes.string
   }).isRequired,
   connectionState: PropTypes.string.isRequired,
   onStart: PropTypes.func.isRequired,

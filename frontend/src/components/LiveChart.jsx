@@ -22,14 +22,14 @@ const tooltipFormatter = (value, name) => {
   return [value, name.toUpperCase()];
 };
 
-export default function LiveChart({ data, showHrv }) {
+export default function LiveChart({ data, showHrv, mode }) {
   return (
     <div className="card chart-card">
       <div className="slider-row" style={{ marginBottom: '1rem' }}>
         <div>
           <h2 style={{ margin: 0 }}>Live Accelerometer Stream</h2>
           <p style={{ margin: 0, color: '#94a3b8' }}>
-            Rendering {Math.min(data.length, 600)} packets with millisecond precision
+            Mode: <strong style={{ color: '#22d3ee' }}>{mode || 'Resting'}</strong> · Rendering {Math.min(data.length, 600)} packets with millisecond precision
           </p>
         </div>
       </div>
@@ -86,9 +86,11 @@ LiveChart.propTypes = {
       hrv: PropTypes.number
     })
   ).isRequired,
-  showHrv: PropTypes.bool
+  showHrv: PropTypes.bool,
+  mode: PropTypes.string
 };
 
 LiveChart.defaultProps = {
-  showHrv: false
+  showHrv: false,
+  mode: 'Resting'
 };
